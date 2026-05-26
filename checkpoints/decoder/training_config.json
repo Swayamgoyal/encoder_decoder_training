@@ -1,0 +1,22 @@
+{
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "epochs": 3,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 4,
+  "learning_rate": 0.0002,
+  "max_seq_length": 512,
+  "train_samples": 400,
+  "val_samples": 50,
+  "bf16": true,
+  "fp16": false,
+  "train_metrics": {
+    "train_runtime": 1841.555,
+    "train_samples_per_second": 0.652,
+    "train_steps_per_second": 0.041,
+    "total_flos": 5425958828814336.0,
+    "train_loss": 0.7181963507334391
+  }
+}

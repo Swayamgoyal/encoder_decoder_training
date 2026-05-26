@@ -1,0 +1,31 @@
+# --- Datasets (do not upload) ---
+mooc-data-XuetangX/
+
+# --- Training artifacts / model outputs (too large for git) ---
+# Ignore all checkpoint contents, but allow directories + small JSON reports.
+checkpoints/**
+!checkpoints/**/
+!checkpoints/**/eval_results.json
+!checkpoints/**/test_results.json
+!checkpoints/**/training_config.json
+saved_models/
+logs/
+
+# Hugging Face datasets saved to disk (Arrow)
+processed_data/
+processed_data_weighted/
+**/*.arrow
+
+
+# --- Caches / environments ---
+.cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

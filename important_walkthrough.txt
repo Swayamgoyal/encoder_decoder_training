@@ -1,0 +1,171 @@
+MOOC Dropout Prediction & Intervention System — Walkthrough
+What Was Built
+A complete two-part finetuning pipeline:
+
+Encoder (DistilBERT) — classifies students as dropout vs retained from behavioral data
+Decoder (Qwen2.5-1.5B + LoRA) — generates personalized study advice for at-risk students
+File Inventory (15 files)
+Core Pipeline Scripts
+File	Purpose	Lines
+feature_engineering.py
+Merge Train+Test CSV, add derived features	359
+data_preprocessing.py
+Convert features → NL sentences, tokenize for DistilBERT	306
+train_encoder.py
+Fine-tune DistilBERT with class-weighted loss	314
+generate_decoder_data.py
+Generate 500 synthetic advice messages via Ollama/Llama 3	676
+train_decoder.py
+LoRA fine-tune Qwen2.5-1.5B-Instruct	503
+eval_decoder.py
+ROUGE scores, perplexity, before/after comparisons	552
+Infrastructure
+File	Purpose
+requirements.txt
+All dependencies (16 packages)
+setup_env.sh
+Ada cluster environment setup
+run_local.bat
+Windows local execution (6-step pipeline)
+slurm_feature_eng.sh
+SLURM: feature engineering (CPU)
+slurm_preprocess.sh
+SLURM: data preprocessing (CPU)
+slurm_train.sh
+SLURM: encoder training (GPU)
+slurm_decoder_train.sh
+SLURM: decoder LoRA training (GPU)
+slurm_full_pipeline.sh
+SLURM: orchestrator with job dependencies
+Architecture
+Mermaid diagram
+How to Run
+Option A: Run Locally on Windows
+Step 0: Install dependencies
+bash
+
+pip install -r requirements.txt
+Step 1: Feature Engineering (~5-10 min)
+bash
+
+python feature_engineering.py --train_csv mooc-data-XuetangX/Train.csv --test_csv mooc-data-XuetangX/Test.csv --user_info_csv "mooc-data-XuetangX/user_info (1).csv" --output_csv data/features.csv
+Step 2: Data Preprocessing (~2-3 min)
+bash
+
+python data_preprocessing.py --features_csv data/features.csv --label_col truth --output_dir processed_data --max_length 128 --balance_strategy undersample
+Step 3: Train Encoder (~30 min on GPU, hours on CPU)
+bash
+
+python train_encoder.py --data_dir processed_data --output_dir checkpoints/encoder --epochs 5 --batch_size 32 --lr 2e-5
+For local testing with no GPU, reduce: --epochs 2 --batch_size 8 --grad_accum 4
+
+Step 4: Generate Decoder Data (~1-2 hours with Ollama)
+bash
+
+# Start Ollama (if not running)
+ollama serve
+# Pull model (if not already pulled)
+ollama pull llama3
+# Generate 500 synthetic advice messages
+python generate_decoder_data.py --features_csv data/features.csv --output_dir data --model llama3 --num_samples 500
+If it crashes, just resume: python generate_decoder_data.py --features_csv data/features.csv --resume
+
+Step 5: Train Decoder LoRA (~30 min on GPU)
+bash
+
+python train_decoder.py --data_dir data --output_dir checkpoints/decoder --epochs 3 --batch_size 4
+Step 6: Evaluate Decoder
+bash
+
+python eval_decoder.py --adapter_dir checkpoints/decoder/lora_adapter --test_file data/decoder_test.jsonl
+TIP
+
+Or just run run_local.bat to execute steps 1-6 automatically!
+
+Option B: Run on Ada SLURM Cluster
+Step 0: Setup environment on Ada
+bash
+
+# SSH to Ada
+ssh username@ada.iiitd.ac.in
+# Upload your project folder to Ada
+# From your local machine:
+scp -r irel_finetuning_hackathon username@ada.iiitd.ac.in:~/
+# On Ada, run setup
+cd ~/irel_finetuning_hackathon
+bash setup_env.sh
+Step 1: Generate decoder data LOCALLY (before submitting to Ada)
+bash
+
+# This must run on YOUR laptop with Ollama — Ada doesn't have Ollama
+ollama serve &
+python generate_decoder_data.py --features_csv data/features.csv --output_dir data --model llama3
+# Then upload data/ to Ada:
+scp -r data/ username@ada.iiitd.ac.in:~/irel_finetuning_hackathon/
+Step 2: Submit the full pipeline on Ada
+bash
+
+cd ~/irel_finetuning_hackathon
+bash slurm_full_pipeline.sh
+This automatically:
+
+Submits feature engineering (CPU job)
+Submits preprocessing after feature eng completes
+Submits encoder training after preprocessing completes
+Submits decoder training in parallel (independent)
+Monitor jobs
+bash
+
+squeue -u $USER           # Check job status
+tail -f logs/train_*.out   # Watch training logs
+Or submit individually
+bash
+
+sbatch slurm_feature_eng.sh      # Step 1
+sbatch slurm_preprocess.sh       # Step 2 (after step 1 finishes)
+sbatch slurm_train.sh            # Step 3 (encoder, after step 2)
+sbatch slurm_decoder_train.sh    # Step 4 (decoder, independent)
+Key Design Decisions
+Class Imbalance (76% dropout)
+The system handles this two ways (run both, show the comparison):
+
+Strategy	How	When
+Undersampling	--balance_strategy undersample in preprocessing	Default — creates 50/50 balanced dataset
+Weighted Loss	--use_class_weights in encoder training	Alternative — keeps all data, adjusts loss function
+Both use F1 score (weighted) and ROC-AUC as primary metrics — NOT accuracy (which would be 76% for a dummy classifier).
+
+Encoder: Numbers → Natural Language
+The core trick: DistilBERT can't read a table of numbers, but it can read:
+
+
+"This student clicked on courseware 3 times, played videos 1 time,
+ checked problems 0 times, had 2 study sessions, and has a correct
+ answer ratio of 0.0."
+This is done in 
+data_preprocessing.py
+ via the row_to_sentence() function.
+
+Decoder: Quality > Quantity
+500 carefully crafted advice messages via Llama 3 are more than enough for a LoRA fine-tune on Qwen2.5-1.5B. The profiles are diversified across risk levels:
+
+~200 HIGH risk (dropout=1, low engagement)
+~150 MEDIUM risk (dropout=1, some engagement)
+~100 LOW risk (dropout=0, active)
+~50 EDGE CASES (dropout=0, low engagement)
+What to Show in Your Presentation
+Encoder Results
+ F1 score (weighted), ROC-AUC, accuracy on test set
+ Confusion matrix (checkpoints/encoder/confusion_matrix.png)
+ Classification report (per-class precision/recall)
+ Why DistilBERT — small, fast, perfect for classification
+ How you handled 76% class imbalance (undersample + weighted loss comparison)
+ The NL sentence conversion trick
+Decoder Results
+ 3-5 before vs after output examples (base Qwen vs fine-tuned)
+ ROUGE-1, ROUGE-2, ROUGE-L scores
+ Perplexity comparison (base vs fine-tuned)
+ Why LoRA — train 0.5% of parameters, same quality
+ Why Qwen2.5-1.5B — small enough to fine-tune, already instruction-tuned
+ How synthetic data was created (Llama 3 via Ollama)
+The Story
+"We built a system where the encoder detects at-risk students from their behavioral data, and the decoder generates personalized intervention messages. A small fine-tuned model does the job better and cheaper than calling an LLM API every time."

@@ -1,0 +1,249 @@
+MOOC Dropout Prediction & Intervention System
+Goal: Build a two-part finetuning pipeline for the IREL hackathon:
+
+Encoder (DistilBERT) — classify students as dropout (1) vs retained (0) from behavioral data
+Decoder (Qwen2.5-1.5B + LoRA) — generate personalized intervention advice for at-risk students
+Current State Assessment
+What You Already Have ✅
+File	Status	Notes
+data_preprocessing.py
+⚠️ Needs fixes	Column names don't match actual CSV
+train_encoder.py
+✅ Good	WeightedTrainer, metrics, confusion matrix all solid
+slurm_preprocess.sh
+✅ Good	Ready for cluster
+slurm_train.sh
+✅ Good	Ready for cluster
+Train.csv (1.09 GB)	✅ Have it	Raw session-level data, needs aggregation
+Test.csv (282 MB)	✅ Have it	Same format
+user_info.csv (117 MB)	✅ Have it	gender, education, birth year
+What's Missing ❌
+Component	Status
+Feature engineering script (raw CSV → aggregated features)	❌ Critical — need this first
+Decoder data generation script (Gemini → synthetic advice)	❌ Need to build
+Decoder training script (LoRA fine-tune)	❌ Need to build
+Decoder evaluation script	❌ Need to build
+Decoder SLURM job script	❌ Need to build
+Actual CSV Structure (Critical Discovery)
+IMPORTANT
+
+Your raw Train.csv has session-level rows, NOT user-level. Each row is one session for one student-course pair. You need an aggregation step before the encoder can use this data.
+
+Train.csv columns (26 columns):
+
+
+username, course_id, session_id, truth,
+action_click_about, action_click_courseware, action_click_forum,
+action_click_info, action_click_progress, action_close_courseware,
+action_close_forum, action_create_comment, action_create_thread,
+action_delete_comment, action_delete_thread, action_load_video,
+action_pause_video, action_play_video, action_problem_check,
+action_problem_check_correct, action_problem_check_incorrect,
+action_problem_get, action_problem_save, action_reset_problem,
+action_seek_video, action_stop_video,
+unique_session_count, avg_nActions_per_session,
+timestamp, time_difference
+user_info.csv columns: user_id, gender, education, birth
+
+WARNING
+
+Your current data_preprocessing.py has COLUMN_TO_PHRASE mappings like num_video, num_problem, num_access — these don't exist in the actual CSV. The real columns are action_click_courseware, action_load_video, action_problem_check, etc. This must be fixed.
+
+Proposed Changes
+Component 1: Feature Engineering (NEW)
+[NEW] 
+feature_engineering.py
+Aggregates raw session-level CSV into one row per (username, course_id) pair:
+
+
+Input:  Train.csv (session-level, ~millions of rows)
+Output: data/features.csv (user-course level, ~181k rows)
+Aggregation logic:
+
+Sum all action count columns per (username, course_id) pair
+Count unique sessions (unique_session_count → take max or count)
+Compute avg_nActions_per_session → take the mean
+Temporal: time_difference → take max (total span) and last value
+Label: truth → take max (if any session shows dropout=1, student dropped out)
+Merge with user_info.csv to add demographics (gender, education, birth year)
+Derived features:
+
+total_actions: sum of all action columns
+engagement_ratio: video+problem actions / total actions
+forum_engagement: comments + threads created
+age: 2026 - birth year
+Component 2: Data Preprocessing (FIX EXISTING)
+[MODIFY] 
+data_preprocessing.py
+Fix COLUMN_TO_PHRASE to match actual aggregated column names:
+
+diff
+
+ COLUMN_TO_PHRASE = {
+-    "num_video":        "watched videos",
+-    "num_problem":      "attempted problems",
+-    "num_access":       "accessed course materials",
+-    "num_wiki":         "viewed wiki pages",
+-    "num_discussion":   "participated in discussions",
+-    "num_navigate":     "navigated course pages",
+-    "num_page_close":   "closed course pages",
++    "action_click_courseware":     "clicked on courseware",
++    "action_click_forum":         "clicked on forums",
++    "action_click_info":          "clicked on course info",
++    "action_click_progress":      "checked their progress",
++    "action_click_about":         "viewed the about page",
++    "action_close_courseware":     "closed courseware pages",
++    "action_close_forum":         "closed forum pages",
++    "action_create_comment":      "created comments",
++    "action_create_thread":       "created forum threads",
++    "action_delete_comment":      "deleted comments",
++    "action_delete_thread":       "deleted threads",
++    "action_load_video":          "loaded videos",
++    "action_pause_video":         "paused videos",
++    "action_play_video":          "played videos",
++    "action_problem_check":       "checked problems",
++    "action_problem_check_correct":   "got problems correct",
++    "action_problem_check_incorrect": "got problems incorrect",
++    "action_problem_get":         "fetched problems",
++    "action_problem_save":        "saved problem answers",
++    "action_reset_problem":       "reset problems",
++    "action_seek_video":          "seeked in videos",
++    "action_stop_video":          "stopped videos",
+     # session & time features
+-    "num_sessions":         "had study sessions",
++    "unique_session_count": "had unique study sessions",
++    "avg_nActions_per_session": "averaged actions per session of",
++    "total_time_span":      "studied over a time span of",
++    "total_actions":        "had total actions of",
++    "engagement_ratio":     "had an engagement ratio of",
++    "forum_engagement":     "had forum engagement score of",
++    # demographics
++    "age":                  "is aged",
++    "gender_encoded":       "has gender code",
++    "education_encoded":    "has education level",
+ }
+Also update id_cols to match:
+
+python
+
+id_cols = {"username", "user_id", "course_id", "session_id", args.label_col}
+Component 3: Decoder — Synthetic Data Generation (NEW)
+[NEW] 
+generate_decoder_data.py
+Uses Gemini API to generate ~500 high-quality student advice messages.
+
+Approach:
+
+Sample ~500 diverse student profiles from the aggregated features (mix of dropout & retained, varying engagement levels)
+For each profile, construct a prompt with the student's behavioral summary
+Call Gemini to generate a personalized, actionable study advice message
+Save as JSONL in the instruction-tuning format:
+jsonl
+
+{
+  "instruction": "You are an academic advisor for an online course. A student shows the following behavior: clicked on courseware 3 times, played videos 1 time, checked problems 0 times, had 2 study sessions. They are at high risk of dropping out. Generate personalized study advice.",
+  "output": "Hi there! I noticed you've been exploring the course materials, which is a great start! Here are some specific steps to help you stay on track:\n\n1. **Try the practice problems** — you haven't attempted any yet, and they're the best way to solidify what you've learned from the videos.\n2. **Set a regular study schedule** — try to log in at least 3 times per week, even for just 20 minutes.\n3. **Watch more lecture videos** — you've only viewed one so far. The video on [topic] is particularly helpful.\n4. **Join the discussion forums** — connecting with other students can boost motivation significantly.\n\nYou've got this! Small, consistent steps make all the difference. 🎯"
+}
+Gemini prompt template:
+
+
+You are a caring academic advisor. Given a student's MOOC engagement data, 
+generate a specific, encouraging intervention message (150-250 words).
+Student profile:
+- {behavior_summary}
+- Risk level: {HIGH/MEDIUM/LOW}
+- Course type: {course_category}
+Requirements:
+- Reference specific behaviors from the data
+- Give 3-4 concrete, actionable suggestions
+- Be warm and encouraging, not preachy
+- Vary your tone and suggestions across different profiles
+NOTE
+
+500 samples is plenty for a LoRA fine-tune on a 1.5B model. Quality > quantity. We'll generate diverse profiles to cover: high-risk/low-engagement, medium-risk/declining, low-risk/active.
+
+Component 4: Decoder Training (NEW)
+[NEW] 
+train_decoder.py
+LoRA fine-tuning of Qwen/Qwen2.5-1.5B-Instruct on the synthetic advice dataset.
+
+Configuration:
+
+Parameter	Value	Rationale
+Base model	Qwen2.5-1.5B-Instruct	Small enough for quick training, already instruction-tuned
+LoRA rank	16	Good balance for 500 samples
+LoRA alpha	32	Standard 2× rank
+LoRA target modules	q_proj, k_proj, v_proj, o_proj	Attention layers only
+Learning rate	2e-4	Standard for LoRA
+Epochs	3	Enough for 500 samples, avoid overfitting
+Batch size	4	With grad_accum=4, effective batch=16
+Max sequence length	512	Enough for advice messages
+Warmup ratio	0.1	10% warmup
+Optimizer	AdamW (paged_adamw_8bit)	Memory efficient
+Key libraries: peft, trl (SFTTrainer), bitsandbytes (4-bit quantization)
+
+[NEW] 
+eval_decoder.py
+Evaluation script that:
+
+Loads the LoRA adapter on top of the base model
+Runs inference on held-out test profiles
+Computes ROUGE scores (ROUGE-1, ROUGE-2, ROUGE-L) against reference advice
+Computes perplexity on test set
+Generates 5 before/after comparison examples (base model vs fine-tuned)
+Saves results to checkpoints/decoder/eval_results.json
+Component 5: SLURM Scripts (NEW)
+[NEW] 
+slurm_feature_eng.sh
+CPU job for feature engineering (32GB RAM, ~30 min for 1GB CSV)
+
+[NEW] 
+slurm_decoder_train.sh
+GPU job for decoder LoRA training (1 GPU, ~1-2 hours)
+
+Component 6: Requirements Update
+[MODIFY] 
+requirements.txt
+Add decoder dependencies:
+
+diff
+
++peft>=0.7.0
++trl>=0.7.0
++bitsandbytes>=0.41.0
++rouge-score>=0.1.2
++google-generativeai>=0.3.0
+Execution Pipeline
+Mermaid diagram
+Class Imbalance Strategy
+IMPORTANT
+
+76% dropout rate means a dummy classifier predicting "dropout" for everyone gets 76% accuracy. We address this three ways:
+
+Strategy	Where	Details
+Undersampling	data_preprocessing.py	Downsample dropout class to match retained (~24% of data used)
+Weighted Loss	train_encoder.py → WeightedTrainer	CrossEntropyLoss(weight=[~0.66, ~1.58])
+Metric Selection	train_encoder.py → compute_metrics	F1 (weighted) and ROC-AUC as primary metrics, NOT accuracy
+Recommendation: Run both strategies and compare. Show the examiner you understand why accuracy alone is misleading.
+
+Open Questions
+Gemini API key: Do you have a Gemini API key set up for generating the decoder's synthetic data? If not, we can use a free-tier key or an alternative approach.
+
+Cluster access: Are you running on a SLURM cluster, or should I also provide local (Windows/single-GPU) scripts?
+
+Qwen vs LLaMA: The plan uses Qwen2.5-1.5B-Instruct. Would you prefer a different small decoder model (e.g., TinyLlama-1.1B, Phi-2)?
+
+Test.csv: The Test.csv file has the same columns — should we use it as a final held-out evaluation for the encoder, or is the 80/10/10 split from Train.csv sufficient?
+
+Verification Plan
+Automated Tests
+Run feature_engineering.py → verify output CSV shape (~181k rows, correct columns)
+Run data_preprocessing.py → verify tokenized dataset loads correctly
+Run train_encoder.py for 1 epoch → verify training loop completes, F1 > 0.5
+Run generate_decoder_data.py → verify 500 JSONL entries with valid format
+Run train_decoder.py for 1 epoch → verify LoRA adapter saves correctly
+Run eval_decoder.py → verify before/after comparison generates valid outputs
+Presentation Readiness
+Encoder: accuracy, F1, ROC-AUC, confusion matrix PNG
+Decoder: 3-5 before/after examples, ROUGE scores, perplexity
+Both: "why this model, why this approach, how we handled class imbalance"
