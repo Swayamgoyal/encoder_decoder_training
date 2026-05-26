@@ -1,0 +1,89 @@
+2026-05-25 00:31:01 [INFO] PyTorch version: 2.5.1+cu121
+2026-05-25 00:31:03 [INFO] CUDA available:  True
+2026-05-25 00:31:03 [INFO] GPU count:       1
+2026-05-25 00:31:03 [INFO]   GPU 0: NVIDIA GeForce RTX 2080 Ti (10.6 GB)
+2026-05-25 00:31:04 [INFO] Using bf16: True, fp16: False
+2026-05-25 00:31:04 [INFO] Loading datasets ...
+2026-05-25 00:31:04 [INFO] Loaded 400 records from data/decoder_train.jsonl
+2026-05-25 00:31:04 [INFO] Loaded 50 records from data/decoder_val.jsonl
+Formatting train:   0%|          | 0/400 [00:00<?, ? examples/s]Formatting train: 100%|██████████| 400/400 [00:00<00:00, 1785.96 examples/s]Formatting train: 100%|██████████| 400/400 [00:00<00:00, 1389.49 examples/s]
+Formatting val:   0%|          | 0/50 [00:00<?, ? examples/s]Formatting val: 100%|██████████| 50/50 [00:00<00:00, 3641.52 examples/s]
+2026-05-25 00:31:04 [INFO] Train samples: 400
+2026-05-25 00:31:04 [INFO] Val samples:   50
+2026-05-25 00:31:04 [INFO] Sample formatted text (truncated):
+2026-05-25 00:31:04 [INFO] <|im_start|>system
+You are a helpful academic advisor for online courses.<|im_end|>
+<|im_start|>user
+You are an academic advisor for an online course. Based on the following student behavior data, generate personalized study advice.
+
+Student Profile: Clicked about page 0 times Clicked on courseware 0 times Clicked on forum 0 times Clicked info page 0 times Checked progress 0 times Closed courseware 21 times Closed forum 0 times Created comments 0 times Created discussion threads 0 times Delete c...
+2026-05-25 00:31:04 [INFO] Loading model: Qwen/Qwen2.5-1.5B-Instruct
+2026-05-25 00:31:05 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 00:31:05 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:05 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:05 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-25 00:31:05 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-25 00:31:05 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:05 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:05 [INFO] HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-25 00:31:05 [INFO] HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-25 00:31:06 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/vocab.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 00:31:06 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/vocab.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:06 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/vocab.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:07 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/merges.txt "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 00:31:07 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/merges.txt "HTTP/1.1 200 OK"
+2026-05-25 00:31:07 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/merges.txt "HTTP/1.1 200 OK"
+2026-05-25 00:31:07 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 00:31:07 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:07 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:07 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-05-25 00:31:08 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/special_tokens_map.json "HTTP/1.1 404 Not Found"
+2026-05-25 00:31:08 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-05-25 00:31:09 [INFO] HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct "HTTP/1.1 200 OK"
+2026-05-25 00:31:10 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 00:31:10 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:10 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+2026-05-25 00:31:10 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 00:31:10 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json "HTTP/1.1 200 OK"
+2026-05-25 00:31:15 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-05-25 00:31:16 [INFO] HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/xet-read-token/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:04<23:21,  4.16s/it]Loading weights:   1%|          | 3/338 [00:06<11:21,  2.03s/it]Loading weights:   1%|          | 4/338 [00:06<07:51,  1.41s/it]Loading weights:   1%|▏         | 5/338 [00:07<05:40,  1.02s/it]Loading weights:   4%|▍         | 15/338 [00:07<01:06,  4.86it/s]Loading weights:   5%|▌         | 17/338 [00:08<01:07,  4.73it/s]Loading weights:   8%|▊         | 27/338 [00:08<00:33,  9.19it/s]Loading weights:   9%|▊         | 29/338 [00:08<00:39,  7.90it/s]Loading weights:  12%|█▏        | 39/338 [00:09<00:23, 12.52it/s]Loading weights:  12%|█▏        | 41/338 [00:09<00:29, 10.07it/s]Loading weights:  15%|█▌        | 51/338 [00:09<00:19, 14.69it/s]Loading weights:  16%|█▌        | 53/338 [00:10<00:25, 11.38it/s]Loading weights:  19%|█▊        | 63/338 [00:10<00:17, 15.95it/s]Loading weights:  19%|█▉        | 65/338 [00:11<00:22, 12.10it/s]Loading weights:  22%|██▏       | 75/338 [00:11<00:15, 16.62it/s]Loading weights:  23%|██▎       | 77/338 [00:12<00:20, 12.47it/s]Loading weights:  26%|██▌       | 87/338 [00:12<00:14, 16.96it/s]Loading weights:  26%|██▋       | 89/338 [00:12<00:19, 12.66it/s]Loading weights:  29%|██▉       | 99/338 [00:13<00:13, 17.13it/s]Loading weights:  30%|██▉       | 101/338 [00:13<00:18, 12.75it/s]Loading weights:  32%|███▏      | 109/338 [00:13<00:12, 19.05it/s]Loading weights:  33%|███▎      | 113/338 [00:14<00:17, 12.56it/s]Loading weights:  36%|███▋      | 123/338 [00:14<00:12, 16.91it/s]Loading weights:  37%|███▋      | 126/338 [00:15<00:15, 13.40it/s]Loading weights:  40%|███▉      | 135/338 [00:15<00:12, 16.85it/s]Loading weights:  41%|████      | 138/338 [00:16<00:15, 13.32it/s]Loading weights:  43%|████▎     | 147/338 [00:16<00:11, 16.82it/s]Loading weights:  44%|████▍     | 150/338 [00:16<00:14, 13.28it/s]Loading weights:  47%|████▋     | 159/338 [00:17<00:10, 16.81it/s]Loading weights:  48%|████▊     | 161/338 [00:17<00:14, 12.54it/s]Loading weights:  51%|█████     | 171/338 [00:17<00:09, 17.03it/s]Loading weights:  51%|█████     | 173/338 [00:18<00:13, 12.68it/s]Loading weights:  54%|█████▍    | 183/338 [00:18<00:09, 17.15it/s]Loading weights:  55%|█████▍    | 185/338 [00:19<00:11, 12.76it/s]Loading weights:  58%|█████▊    | 195/338 [00:19<00:08, 17.22it/s]Loading weights:  58%|█████▊    | 197/338 [00:20<00:11, 12.80it/s]Loading weights:  61%|██████    | 207/338 [00:20<00:07, 17.23it/s]Loading weights:  62%|██████▏   | 209/338 [00:20<00:10, 12.80it/s]Loading weights:  65%|██████▍   | 219/338 [00:21<00:06, 17.24it/s]Loading weights:  65%|██████▌   | 221/338 [00:21<00:09, 12.81it/s]Loading weights:  68%|██████▊   | 231/338 [00:21<00:06, 17.24it/s]Loading weights:  69%|██████▉   | 233/338 [00:22<00:08, 12.81it/s]Loading weights:  72%|███████▏  | 243/338 [00:22<00:05, 17.28it/s]Loading weights:  72%|███████▏  | 245/338 [00:23<00:07, 12.83it/s]Loading weights:  75%|███████▌  | 255/338 [00:23<00:04, 17.27it/s]Loading weights:  76%|███████▌  | 257/338 [00:24<00:06, 12.83it/s]Loading weights:  79%|███████▉  | 267/338 [00:24<00:04, 17.28it/s]Loading weights:  80%|███████▉  | 269/338 [00:24<00:05, 12.83it/s]Loading weights:  83%|████████▎ | 279/338 [00:25<00:03, 17.28it/s]Loading weights:  83%|████████▎ | 281/338 [00:25<00:04, 12.83it/s]Loading weights:  86%|████████▌ | 291/338 [00:25<00:02, 17.28it/s]Loading weights:  87%|████████▋ | 293/338 [00:26<00:03, 12.84it/s]Loading weights:  90%|████████▉ | 303/338 [00:26<00:02, 17.29it/s]Loading weights:  90%|█████████ | 305/338 [00:27<00:02, 12.84it/s]Loading weights:  93%|█████████▎| 315/338 [00:27<00:01, 17.29it/s]Loading weights:  94%|█████████▍| 317/338 [00:28<00:01, 12.84it/s]Loading weights:  97%|█████████▋| 327/338 [00:28<00:00, 17.29it/s]Loading weights:  97%|█████████▋| 329/338 [00:28<00:00, 12.84it/s]Loading weights: 100%|██████████| 338/338 [00:28<00:00, 11.68it/s]
+2026-05-25 00:33:25 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 00:33:25 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/generation_config.json "HTTP/1.1 200 OK"
+2026-05-25 00:33:25 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/generation_config.json "HTTP/1.1 200 OK"
+2026-05-25 00:33:25 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+2026-05-25 00:33:27 [INFO] ==================================================
+2026-05-25 00:33:27 [INFO]   MODEL PARAMETER SUMMARY
+2026-05-25 00:33:27 [INFO] ==================================================
+2026-05-25 00:33:27 [INFO]   Total parameters:        907,081,216
+2026-05-25 00:33:27 [INFO]   Trainable parameters:     18,464,768
+2026-05-25 00:33:27 [INFO]   Trainable %:                   2.04%
+2026-05-25 00:33:27 [INFO]   LoRA rank:            16
+2026-05-25 00:33:27 [INFO]   LoRA alpha:           32
+2026-05-25 00:33:27 [INFO]   Target modules:       {'q_proj', 'gate_proj', 'v_proj', 'down_proj', 'o_proj', 'up_proj', 'k_proj'}
+2026-05-25 00:33:27 [INFO] ==================================================
+[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+[transformers] `logging_dir` is deprecated and will be removed in v5.2. Please set `TENSORBOARD_LOGGING_DIR` instead.
+2026-05-25 00:33:27 [INFO] ──────────────────────────────────────────────────
+2026-05-25 00:33:27 [INFO]   TRAINING CONFIGURATION
+2026-05-25 00:33:27 [INFO] ──────────────────────────────────────────────────
+2026-05-25 00:33:27 [INFO]   Model:             Qwen/Qwen2.5-1.5B-Instruct
+2026-05-25 00:33:27 [INFO]   Epochs:            3
+2026-05-25 00:33:27 [INFO]   Batch size:        4
+2026-05-25 00:33:27 [INFO]   Grad accum steps:  4
+2026-05-25 00:33:27 [INFO]   Effective batch:   16
+2026-05-25 00:33:27 [INFO]   Learning rate:     0.0002
+2026-05-25 00:33:27 [INFO]   Max seq length:    512
+2026-05-25 00:33:27 [INFO]   Warmup ratio:      0.1
+2026-05-25 00:33:27 [INFO]   Optimizer:         paged_adamw_8bit
+2026-05-25 00:33:27 [INFO]   Output dir:        checkpoints/decoder
+2026-05-25 00:33:27 [INFO] ──────────────────────────────────────────────────
+Traceback (most recent call last):
+  File "/home2/swayam.goyal/irel_finetuning_hackathon/train_decoder.py", line 502, in <module>
+    train(args)
+  File "/home2/swayam.goyal/irel_finetuning_hackathon/train_decoder.py", line 321, in train
+    trainer = SFTTrainer(
+              ^^^^^^^^^^^
+TypeError: SFTTrainer.__init__() got an unexpected keyword argument 'tokenizer'

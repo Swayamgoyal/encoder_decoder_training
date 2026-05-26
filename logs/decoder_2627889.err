@@ -1,0 +1,2 @@
+/var/spool/slurmd/job2627889/slurm_script: line 71: /ssd_scratch/swayam.goyal/mooc-env/bin/activate: No such file or directory
+/var/spool/slurmd/job2627889/slurm_script: line 95: python: command not found

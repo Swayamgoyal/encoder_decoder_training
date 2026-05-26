@@ -1,0 +1,213 @@
+==========================================
+SLURM_JOB_ID = 2627898
+SLURM_NODELIST = gnode087
+SLURM_JOB_GPUS = 2
+==========================================
+================================================
+  SLURM Job: Decoder Evaluation
+  Node:      gnode087
+  Date:      Mon May 25 01:39:23 AM IST 2026
+  Job ID:    2627898
+  GPU:       0
+================================================
+Adapter: checkpoints/decoder/lora_adapter
+Test:    data/decoder_test.jsonl
+Using venv:   /home2/swayam.goyal/mooc-env
+Python bin:   /home2/swayam.goyal/mooc-env/bin/python3
+Python path:  /home2/swayam.goyal/mooc-env/bin/python3
+Python ver:   Python 3.12.4
+Torch check:  2.5.1+cu121
+
+GPU Info:
+Mon May 25 01:39:50 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.159.03             Driver Version: 580.159.03     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 2080 Ti     Off |   00000000:82:00.0 Off |                  N/A |
+| 26%   30C    P0             65W /  250W |       0MiB /  11264MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+Starting decoder evaluation at Mon May 25 01:39:50 AM IST 2026
+============================================================
+  MOOC Dropout — Decoder Evaluation
+============================================================
+
+======================================================================
+  DECODER EVALUATION REPORT
+======================================================================
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        METRICS SUMMARY                         │
+├──────────────────────┬──────────────────┬──────────────────────┤
+│ Metric               │ Fine-Tuned       │ Base Model           │
+├──────────────────────┼──────────────────┼──────────────────────┤
+│ ROUGE-1              │ 0.5422           │ 0.4326               │
+│ ROUGE-2              │ 0.2133           │ 0.0855               │
+│ ROUGE-L              │ 0.2975           │ 0.1814               │
+│ Perplexity           │ 1.64             │ 8.27                 │
+│ Avg Response Len     │ 208 words        │ 267 words            │
+└──────────────────────┴──────────────────┴──────────────────────┘
+
+Response length distribution (fine-tuned):
+  Mean: 208  |  Median: 204  |  Min: 176.0  |  Max: 259.0  |  Std: 20.1
+
+======================================================================
+  SIDE-BY-SIDE COMPARISONS
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+  Example 1/5
+──────────────────────────────────────────────────────────────────────
+
+📋 Instruction (truncated):
+   You are an academic advisor for an online course. Based on the following student behavior data, generate personalized study advice.
+
+Student Profile: Clicked about page 0 times Clicked on courseware 0...
+
+📗 Reference:
+   "Hello! I wanted to take a moment to acknowledge your engagement in our course so far. You've shown a strong interest in watching videos, pausing and playing them multiple times - that's impressive! You've also had some unique study sessions, which is great to see.
+
+However, I did notice a few areas...
+
+🤖 Fine-Tuned Response:
+   Dear [Student],
+
+I wanted to take a moment to acknowledge your efforts in our online course so far! You've shown great enthusiasm by loading and playing videos multiple times - that's fantastic!
+
+However, I do notice some areas where we can work together to improve. Firstly, it seems like you haven'...
+
+🔧 Base Model Response:
+   Dear [Student's Name],
+
+I hope this message finds you well. I wanted to reach out with some personal insights and suggestions based on your recent activity in our course.
+
+Firstly, congratulations on engaging with our courseware, forums, and videos. Your consistent use of these tools indicates a str...
+
+──────────────────────────────────────────────────────────────────────
+  Example 2/5
+──────────────────────────────────────────────────────────────────────
+
+📋 Instruction (truncated):
+   You are an academic advisor for an online course. Based on the following student behavior data, generate personalized study advice.
+
+Student Profile: Clicked about page 0 times Clicked on courseware 0...
+
+📗 Reference:
+   Dear [Student],
+
+I wanted to start by acknowledging the efforts you've made in our course so far! You've shown that you're willing to engage with the material, and I appreciate that. Specifically, you've loaded videos twice, played them once, and sought information within those videos once.
+
+However...
+
+🤖 Fine-Tuned Response:
+   Dear [Student],
+
+I wanted to take a moment to acknowledge your efforts in this course so far! It's great that you've loaded and played videos twice, as well as sought help within those videos once - these small steps show me that you're willing to learn and engage with the material.
+
+However, I do w...
+
+🔧 Base Model Response:
+   Dear Student,
+
+Based on your current behaviors in this course, it appears that you are engaged with minimal interaction across different platforms. Given your profile and recent activities, I recommend focusing on creating consistent contributions to forums and engaging more frequently with course m...
+
+──────────────────────────────────────────────────────────────────────
+  Example 3/5
+──────────────────────────────────────────────────────────────────────
+
+📋 Instruction (truncated):
+   You are an academic advisor for an online course. Based on the following student behavior data, generate personalized study advice.
+
+Student Profile: Clicked about page 20 times Clicked on courseware ...
+
+📗 Reference:
+   Hi there!
+
+I'm thrilled to see that you've made significant progress in our course! Your engagement scores are impressive - 22 times loading videos, 26 times playing them, and 9 correct answers so far! That's a great start.
+
+However, I'd like to highlight three areas where you can take your learning...
+
+🤖 Fine-Tuned Response:
+   Hi there!
+
+I wanted to take a moment to acknowledge all your hard work in this course! You've shown great enthusiasm by clicking on the "About" page 20 times and exploring the courseware 37 times - that's impressive dedication! Additionally, you've been actively participating in discussions, loading...
+
+🔧 Base Model Response:
+   Dear [Student's Name],
+
+I'm reaching out to provide some tailored suggestions based on your recent activity data. You've demonstrated high engagement with our course material, which is great! However, let's focus on areas where you can further enhance your learning experience and maximize your study...
+
+──────────────────────────────────────────────────────────────────────
+  Example 4/5
+──────────────────────────────────────────────────────────────────────
+
+📋 Instruction (truncated):
+   You are an academic advisor for an online course. Based on the following student behavior data, generate personalized study advice.
+
+Student Profile: Clicked about page 1 times Clicked on courseware 0...
+
+📗 Reference:
+   Dear [Student],
+
+I wanted to take a moment to acknowledge your engagement in our course so far! You've shown that you're committed by having unique study sessions 1 time and averaging actions per session at 1 - that's impressive!
+
+However, I do want to encourage you to explore more areas of the cour...
+
+🤖 Fine-Tuned Response:
+   Dear [Student],
+
+I'm glad to see that you've taken some time to explore our course materials! It's great to know that you've had at least one unique study session - this shows me that you're willing to engage with the material and take it seriously.
+
+However, I want to highlight a few areas where we...
+
+🔧 Base Model Response:
+   Dear [Student Name],
+
+I hope this message finds you well. I've reviewed your recent activity in our online course and noticed that despite having one unique study session, you haven't engaged with any content through clicking or interacting with forums. Given your high risk level, it's crucial to in...
+
+──────────────────────────────────────────────────────────────────────
+  Example 5/5
+──────────────────────────────────────────────────────────────────────
+
+📋 Instruction (truncated):
+   You are an academic advisor for an online course. Based on the following student behavior data, generate personalized study advice.
+
+Student Profile: Clicked about page 4 times Clicked on courseware 1...
+
+📗 Reference:
+   "Hi there,
+
+I wanted to start by acknowledging all the great work you've done so far in this course! You've clicked on the about page 4 times, which shows that you're interested in learning more about the course material. Additionally, you've spent a significant amount of time engaged with the cours...
+
+🤖 Fine-Tuned Response:
+   Dear [Student],
+
+I'm thrilled to see that you've been actively engaging with our course materials! You've clicked on the "About" page four times, which shows me your interest in understanding more about the subject matter. Additionally, you've loaded and played videos eight times - that's impressive...
+
+🔧 Base Model Response:
+   Dear [Student's Name],
+
+I'm reaching out to provide you with some tailored advice based on your recent activity in our online course. It appears that you have engaged in many aspects of the course but haven't yet mastered or applied what you've learned effectively.
+
+### Personalized Study Advice:
+
+1...
+
+📄 Full results saved to: checkpoints/decoder/eval_results.json
+
+🎉 Evaluation complete!
+
+Decoder evaluation complete at Mon May 25 02:19:48 AM IST 2026

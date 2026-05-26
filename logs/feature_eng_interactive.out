@@ -1,0 +1,93 @@
+================================================
+  SLURM Job: Feature Engineering
+  Node:      gnode060
+  Date:      Sun May 24 12:14:44 PM IST 2026
+  Job ID:    2627611
+================================================
+
+Starting feature engineering at Sun May 24 12:14:44 PM IST 2026
+
+2026-05-24 12:14:45 [INFO] Loading Train CSV: mooc-data-XuetangX/Train.csv
+2026-05-24 12:14:55 [INFO]   → Shape: (180713, 30)
+2026-05-24 12:14:55 [INFO]   → Columns: ['username', 'course_id', 'session_id', 'truth', 'action_click_about', 'action_click_courseware', 'action_click_forum', 'action_click_info', 'action_click_progress', 'action_close_courseware', 'action_close_forum', 'action_create_comment', 'action_create_thread', 'action_delete_comment', 'action_delete_thread', 'action_load_video', 'action_pause_video', 'action_play_video', 'action_problem_check', 'action_problem_check_correct', 'action_problem_check_incorrect', 'action_problem_get', 'action_problem_save', 'action_reset_problem', 'action_seek_video', 'action_stop_video', 'unique_session_count', 'avg_nActions_per_session', 'timestamp', 'time_difference']
+2026-05-24 12:14:55 [INFO] Loading Test CSV: mooc-data-XuetangX/Test.csv
+2026-05-24 12:14:57 [INFO]   → Shape: (44929, 30)
+2026-05-24 12:14:57 [INFO]   → Columns: ['username', 'course_id', 'session_id', 'truth', 'action_click_about', 'action_click_courseware', 'action_click_forum', 'action_click_info', 'action_click_progress', 'action_close_courseware', 'action_close_forum', 'action_create_comment', 'action_create_thread', 'action_delete_comment', 'action_delete_thread', 'action_load_video', 'action_pause_video', 'action_play_video', 'action_problem_check', 'action_problem_check_correct', 'action_problem_check_incorrect', 'action_problem_get', 'action_problem_save', 'action_reset_problem', 'action_seek_video', 'action_stop_video', 'unique_session_count', 'avg_nActions_per_session', 'timestamp', 'time_difference']
+2026-05-24 12:14:57 [INFO] Merging Train + Test for maximum training data ...
+2026-05-24 12:14:57 [INFO]   → Combined shape: (225642, 30)
+2026-05-24 12:14:57 [INFO] Dropping 'session_id' column (concatenated hashes, not useful)
+2026-05-24 12:14:57 [INFO] Dropping 'timestamp' column (raw timestamp string)
+2026-05-24 12:14:57 [INFO] Loading user info: mooc-data-XuetangX/user_info (1).csv
+2026-05-24 12:15:01 [INFO]   → Shape: (9627148, 4)
+2026-05-24 12:15:01 [INFO]   → Columns: ['user_id', 'gender', 'education', 'birth']
+2026-05-24 12:15:04 [INFO]   → Merged user info: 225642/225642 rows matched (100.0%)
+2026-05-24 12:15:04 [INFO]   → Derived 'age' column (median=35, missing=160797)
+2026-05-24 12:15:04 [INFO]   Filling 321,351 NaN values in numeric columns with 0
+2026-05-24 12:15:04 [INFO] Engineering derived features ...
+2026-05-24 12:15:04 [INFO]   → Added derived features: total_actions, video_engagement, problem_engagement, forum_engagement, correct_ratio, engagement_diversity
+2026-05-24 12:15:04 [INFO] Saving features to: data/features.csv
+2026-05-24 12:15:07 [INFO]   → Saved 31.5 MB
+============================================================
+  MOOC Dropout — Feature Engineering Pipeline
+============================================================
+
+
+============================================================
+  DATASET SUMMARY
+============================================================
+
+  Shape: 225,642 rows × 38 columns
+
+  Class distribution ('truth'):
+    0:     54,509  (24.2%)
+    1:    171,133  (75.8%)
+
+  Feature statistics (33 numeric features):
+                                      Mean          Std  Min    Median            Max
+action_click_about                    3.19         7.47 0.00      2.00        1211.00
+action_click_courseware              25.20        58.83 0.00      2.00        2463.00
+action_click_forum                    1.19         6.73 0.00      0.00         600.00
+action_click_info                     4.62         9.43 0.00      2.00         582.00
+action_click_progress                 1.25         4.40 0.00      0.00         198.00
+action_close_courseware              12.81        27.59 0.00      2.00         827.00
+action_close_forum                    0.00         0.00 0.00      0.00           1.00
+action_create_comment                 0.22         2.13 0.00      0.00         352.00
+action_create_thread                  0.04         0.39 0.00      0.00          43.00
+action_delete_comment                 0.01         0.15 0.00      0.00          41.00
+action_delete_thread                  0.00         0.10 0.00      0.00          26.00
+action_load_video                    13.47        28.01 0.00      3.00         930.00
+action_pause_video                   26.67        79.95 0.00      3.00        8698.00
+action_play_video                    21.69        73.11 0.00      2.00        8771.00
+action_problem_check                  5.40        17.67 0.00      0.00         549.00
+action_problem_check_correct          4.14        12.28 0.00      0.00         230.00
+action_problem_check_incorrect        2.21         9.32 0.00      0.00         598.00
+action_problem_get                   14.59       343.98 0.00      0.00      128948.00
+action_problem_save                   1.07         5.29 0.00      0.00         416.00
+action_reset_problem                  0.08         0.79 0.00      0.00          44.00
+action_seek_video                    11.41        46.95 0.00      0.00        3456.00
+action_stop_video                    37.34       629.63 0.00      0.00       67948.00
+unique_session_count                  2.28         2.65 1.00      1.00          79.00
+avg_nActions_per_session             66.96       341.98 1.00     20.00       67953.00
+time_difference                 4552811.56   8433536.34 0.00 916616.50    61110405.00
+birth                               573.70       901.05 0.00      0.00        2018.00
+age                                  10.59        17.27 0.00      0.00          91.00
+total_actions                       186.62       808.39 1.00     29.00      128992.00
+video_engagement                    110.58       675.17 0.00     10.00       67952.00
+problem_engagement                   21.14       346.31 0.00      0.00      128948.00
+forum_engagement                      1.45         8.31 0.00      0.00         931.00
+correct_ratio                  41995284.78 330666262.27 0.00      0.00 22900000000.00
+engagement_diversity                  7.58         4.38 1.00      7.00          21.00
+
+  Columns with missing values:
+    gender: 129,644 missing (57.5%)
+    education: 152,480 missing (67.6%)
+
+============================================================
+
+✅  Feature engineering complete.
+    Output: data/features.csv
+    Shape:  225,642 rows × 38 columns
+
+
+Feature engineering complete at Sun May 24 12:15:07 PM IST 2026
+Output written to data/features.csv

@@ -1,0 +1,55 @@
+==========================================
+SLURM_JOB_ID = 2627890
+SLURM_NODELIST = gnode004
+SLURM_JOB_GPUS = 0
+==========================================
+================================================
+  SLURM Job: Decoder LoRA Training
+  Node:      gnode004
+  Date:      Mon May 25 12:44:35 AM IST 2026
+  Job ID:    2627890
+  GPU:       0
+================================================
+
+GPU Info:
+Mon May 25 00:44:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.211.01             Driver Version: 570.211.01     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce GTX 1080 Ti     Off |   00000000:02:00.0 Off |                  N/A |
+| 18%   35C    P0             56W /  250W |       0MiB /  11264MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+Starting decoder LoRA training at Mon May 25 12:44:36 AM IST 2026
+
+============================================================
+  MOOC Dropout — Decoder LoRA Fine-Tuning
+============================================================
+{'loss': '1.798', 'grad_norm': '1.008', 'learning_rate': '0.000197', 'entropy': '1.668', 'num_tokens': '8.615e+04', 'mean_token_accuracy': '0.5982', 'epoch': '0.4'}
+{'loss': '0.7474', 'grad_norm': '0.332', 'learning_rate': '0.0001672', 'entropy': '0.775', 'num_tokens': '1.717e+05', 'mean_token_accuracy': '0.7845', 'epoch': '0.8'}
+{'loss': '0.5773', 'grad_norm': '0.2773', 'learning_rate': '0.0001373', 'entropy': '0.5931', 'num_tokens': '2.573e+05', 'mean_token_accuracy': '0.8216', 'epoch': '1.2'}
+{'loss': '0.5363', 'grad_norm': '0.2949', 'learning_rate': '0.0001075', 'entropy': '0.5363', 'num_tokens': '3.433e+05', 'mean_token_accuracy': '0.831', 'epoch': '1.6'}
+{'loss': '0.5156', 'grad_norm': '0.2969', 'learning_rate': '7.761e-05', 'entropy': '0.5222', 'num_tokens': '4.292e+05', 'mean_token_accuracy': '0.835', 'epoch': '2'}
+{'eval_loss': '0.5261', 'eval_runtime': '26.41', 'eval_samples_per_second': '1.893', 'eval_steps_per_second': '0.492', 'eval_entropy': '0.5282', 'eval_num_tokens': '4.292e+05', 'eval_mean_token_accuracy': '0.8323', 'epoch': '2'}
+{'loss': '0.4958', 'grad_norm': '0.2754', 'learning_rate': '4.776e-05', 'entropy': '0.5076', 'num_tokens': '5.15e+05', 'mean_token_accuracy': '0.8407', 'epoch': '2.4'}
+{'loss': '0.4725', 'grad_norm': '0.2969', 'learning_rate': '1.791e-05', 'entropy': '0.4861', 'num_tokens': '6.01e+05', 'mean_token_accuracy': '0.8469', 'epoch': '2.8'}
+{'eval_loss': '0.514', 'eval_runtime': '26.42', 'eval_samples_per_second': '1.892', 'eval_steps_per_second': '0.492', 'eval_entropy': '0.502', 'eval_num_tokens': '6.438e+05', 'eval_mean_token_accuracy': '0.8348', 'epoch': '3'}
+{'train_runtime': '1842', 'train_samples_per_second': '0.652', 'train_steps_per_second': '0.041', 'train_loss': '0.7182', 'epoch': '3'}
+
+🎉 LoRA fine-tuning complete!
+
+
+Decoder training complete at Mon May 25 01:17:01 AM IST 2026

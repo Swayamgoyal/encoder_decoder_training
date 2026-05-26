@@ -1,0 +1,89 @@
+================================================
+  SLURM Job: Data Preprocessing
+  Node:      gnode060
+  Date:      Sun May 24 12:15:07 PM IST 2026
+  Job ID:    2627611
+================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+============================================================
+  MOOC Dropout Encoder — Data Preprocessing
+============================================================
+
+[1/6] Loading data/features.csv ...
+       Shape: (225642, 38)
+       Columns: ['username', 'course_id', 'truth', 'action_click_about', 'action_click_courseware', 'action_click_forum', 'action_click_info', 'action_click_progress', 'action_close_courseware', 'action_close_forum', 'action_create_comment', 'action_create_thread', 'action_delete_comment', 'action_delete_thread', 'action_load_video', 'action_pause_video', 'action_play_video', 'action_problem_check', 'action_problem_check_correct', 'action_problem_check_incorrect', 'action_problem_get', 'action_problem_save', 'action_reset_problem', 'action_seek_video', 'action_stop_video', 'unique_session_count', 'avg_nActions_per_session', 'time_difference', 'gender', 'education', 'birth', 'age', 'total_actions', 'video_engagement', 'problem_engagement', 'forum_engagement', 'correct_ratio', 'engagement_diversity']
+       Label distribution:
+truth
+1    171133
+0     54509
+Name: count, dtype: int64
+
+[2/6] Detected 33 numeric feature columns:
+         1. action_click_about
+         2. action_click_courseware
+         3. action_click_forum
+         4. action_click_info
+         5. action_click_progress
+         6. action_close_courseware
+         7. action_close_forum
+         8. action_create_comment
+         9. action_create_thread
+        10. action_delete_comment
+        11. action_delete_thread
+        12. action_load_video
+        13. action_pause_video
+        14. action_play_video
+        15. action_problem_check
+        16. action_problem_check_correct
+        17. action_problem_check_incorrect
+        18. action_problem_get
+        19. action_problem_save
+        20. action_reset_problem
+        21. action_seek_video
+        22. action_stop_video
+        23. unique_session_count
+        24. avg_nActions_per_session
+        25. time_difference
+        26. birth
+        27. age
+        28. total_actions
+        29. video_engagement
+        30. problem_engagement
+        31. forum_engagement
+        32. correct_ratio
+        33. engagement_diversity
+
+[3/6] Converting 225642 rows to natural language sentences ...
+
+       Sample sentences:
+       [DROPOUT] This student viewed the about page 0 times, clicked on courseware 0 times, visited the forum 0 times, checked course inf...
+       [DROPOUT] This student viewed the about page 0 times, clicked on courseware 0 times, visited the forum 0 times, checked course inf...
+       [DROPOUT] This student viewed the about page 0 times, clicked on courseware 0 times, visited the forum 0 times, checked course inf...
+
+[4/6] Handling class imbalance (strategy=undersample) ...
+[INFO] Class weights: {np.int64(1): 0.6592591726902468, np.int64(0): 2.069768295143921}
+[INFO] Before undersampling: {1: np.int64(171133), 0: np.int64(54509)}
+[INFO] After undersampling:  {1: np.int64(54509), 0: np.int64(54509)}
+[INFO] Class weights: {np.int64(1): 1.0, np.int64(0): 1.0}
+       Saved class weights → processed_data/class_weights.json
+
+[5/6] Splitting 80/10/10 (stratified) ...
+       Train: 87214  |  Val: 10902  |  Test: 10902
+
+[6/6] Tokenising with DistilBertTokenizerFast (max_length=128) ...
+Tokenising:   0%|          | 0/87214 [00:00<?, ? examples/s]Tokenising:   2%|▏         | 1536/87214 [00:00<00:08, 9550.89 examples/s]Tokenising:   3%|▎         | 2560/87214 [00:00<00:08, 9528.18 examples/s]Tokenising:   5%|▍         | 4096/87214 [00:00<00:08, 9875.98 examples/s]Tokenising:   6%|▌         | 5120/87214 [00:00<00:08, 9866.54 examples/s]Tokenising:   7%|▋         | 6144/87214 [00:00<00:08, 9932.88 examples/s]Tokenising:   9%|▉         | 7680/87214 [00:00<00:07, 10051.01 examples/s]Tokenising:  10%|▉         | 8704/87214 [00:00<00:07, 9871.93 examples/s] Tokenising:  11%|█         | 9728/87214 [00:00<00:08, 9588.14 examples/s]Tokenising:  12%|█▏        | 10752/87214 [00:01<00:08, 9247.47 examples/s]Tokenising:  14%|█▎        | 11776/87214 [00:01<00:08, 9076.96 examples/s]Tokenising:  15%|█▍        | 12800/87214 [00:01<00:08, 8955.89 examples/s]Tokenising:  16%|█▌        | 13824/87214 [00:01<00:08, 8911.10 examples/s]Tokenising:  17%|█▋        | 14848/87214 [00:01<00:08, 8872.89 examples/s]Tokenising:  18%|█▊        | 15872/87214 [00:01<00:08, 8840.04 examples/s]Tokenising:  19%|█▉        | 16896/87214 [00:01<00:07, 8840.68 examples/s]Tokenising:  21%|██        | 17920/87214 [00:01<00:07, 8858.44 examples/s]Tokenising:  22%|██▏       | 18944/87214 [00:02<00:07, 8821.29 examples/s]Tokenising:  23%|██▎       | 19968/87214 [00:02<00:10, 6309.10 examples/s]Tokenising:  24%|██▍       | 20992/87214 [00:02<00:09, 6677.20 examples/s]Tokenising:  25%|██▌       | 22016/87214 [00:02<00:08, 7315.87 examples/s]Tokenising:  26%|██▋       | 23040/87214 [00:02<00:08, 7981.38 examples/s]Tokenising:  28%|██▊       | 24064/87214 [00:02<00:07, 8432.18 examples/s]Tokenising:  30%|██▉       | 26112/87214 [00:02<00:06, 9274.07 examples/s]Tokenising:  31%|███       | 27136/87214 [00:03<00:06, 9191.40 examples/s]Tokenising:  32%|███▏      | 28160/87214 [00:03<00:06, 9286.64 examples/s]Tokenising:  33%|███▎      | 29184/87214 [00:03<00:06, 9211.49 examples/s]Tokenising:  35%|███▌      | 30720/87214 [00:03<00:05, 9416.85 examples/s]Tokenising:  37%|███▋      | 32256/87214 [00:03<00:05, 9714.22 examples/s]Tokenising:  38%|███▊      | 33280/87214 [00:03<00:05, 9721.57 examples/s]Tokenising:  39%|███▉      | 34304/87214 [00:03<00:05, 9690.14 examples/s]Tokenising:  41%|████      | 35328/87214 [00:03<00:05, 9393.61 examples/s]Tokenising:  42%|████▏     | 36352/87214 [00:04<00:05, 9342.36 examples/s]Tokenising:  43%|████▎     | 37376/87214 [00:04<00:05, 9303.90 examples/s]Tokenising:  44%|████▍     | 38400/87214 [00:04<00:05, 9292.29 examples/s]Tokenising:  45%|████▌     | 39424/87214 [00:04<00:05, 9440.85 examples/s]Tokenising:  46%|████▋     | 40448/87214 [00:04<00:04, 9495.29 examples/s]Tokenising:  48%|████▊     | 41472/87214 [00:04<00:05, 8757.18 examples/s]Tokenising:  49%|████▊     | 42496/87214 [00:04<00:05, 8739.08 examples/s]Tokenising:  50%|████▉     | 43520/87214 [00:04<00:05, 8683.14 examples/s]Tokenising:  51%|█████     | 44544/87214 [00:04<00:04, 8662.33 examples/s]Tokenising:  52%|█████▏    | 45568/87214 [00:05<00:04, 8687.53 examples/s]Tokenising:  53%|█████▎    | 46592/87214 [00:05<00:04, 8670.36 examples/s]Tokenising:  55%|█████▍    | 47616/87214 [00:05<00:04, 8615.62 examples/s]Tokenising:  56%|█████▌    | 48640/87214 [00:05<00:04, 8614.12 examples/s]Tokenising:  57%|█████▋    | 49664/87214 [00:05<00:04, 8641.54 examples/s]Tokenising:  58%|█████▊    | 50688/87214 [00:05<00:04, 8712.68 examples/s]Tokenising:  59%|█████▉    | 51712/87214 [00:05<00:04, 8626.31 examples/s]Tokenising:  60%|██████    | 52736/87214 [00:05<00:04, 8559.48 examples/s]Tokenising:  62%|██████▏   | 53760/87214 [00:06<00:03, 8541.86 examples/s]Tokenising:  63%|██████▎   | 54784/87214 [00:06<00:03, 8580.79 examples/s]Tokenising:  64%|██████▍   | 55808/87214 [00:06<00:03, 8594.75 examples/s]Tokenising:  65%|██████▌   | 56832/87214 [00:06<00:03, 8615.12 examples/s]Tokenising:  66%|██████▋   | 57856/87214 [00:06<00:03, 8497.50 examples/s]Tokenising:  68%|██████▊   | 58880/87214 [00:06<00:03, 8414.84 examples/s]Tokenising:  69%|██████▊   | 59904/87214 [00:06<00:03, 8281.05 examples/s]Tokenising:  70%|██████▉   | 60928/87214 [00:06<00:03, 8063.09 examples/s]Tokenising:  71%|███████   | 61952/87214 [00:07<00:03, 8108.13 examples/s]Tokenising:  72%|███████▏  | 62976/87214 [00:07<00:03, 6099.41 examples/s]Tokenising:  73%|███████▎  | 64000/87214 [00:07<00:03, 6610.06 examples/s]Tokenising:  75%|███████▍  | 65024/87214 [00:07<00:03, 7004.13 examples/s]Tokenising:  76%|███████▌  | 66048/87214 [00:07<00:02, 7387.18 examples/s]Tokenising:  77%|███████▋  | 67072/87214 [00:07<00:02, 7649.30 examples/s]Tokenising:  78%|███████▊  | 68096/87214 [00:07<00:02, 7914.60 examples/s]Tokenising:  79%|███████▉  | 69120/87214 [00:08<00:02, 8062.68 examples/s]Tokenising:  80%|████████  | 70144/87214 [00:08<00:02, 8184.61 examples/s]Tokenising:  82%|████████▏ | 71168/87214 [00:08<00:01, 8187.43 examples/s]Tokenising:  83%|████████▎ | 72192/87214 [00:08<00:01, 8313.25 examples/s]Tokenising:  84%|████████▍ | 73216/87214 [00:08<00:01, 8400.88 examples/s]Tokenising:  85%|████████▌ | 74240/87214 [00:08<00:01, 8360.57 examples/s]Tokenising:  86%|████████▋ | 75264/87214 [00:08<00:01, 8209.13 examples/s]Tokenising:  87%|████████▋ | 76288/87214 [00:08<00:01, 8117.62 examples/s]Tokenising:  89%|████████▊ | 77312/87214 [00:09<00:01, 8201.83 examples/s]Tokenising:  90%|████████▉ | 78336/87214 [00:09<00:01, 8323.67 examples/s]Tokenising:  91%|█████████ | 79360/87214 [00:09<00:00, 8194.74 examples/s]Tokenising:  92%|█████████▏| 80384/87214 [00:09<00:00, 8205.77 examples/s]Tokenising:  93%|█████████▎| 81408/87214 [00:09<00:00, 8354.85 examples/s]Tokenising:  95%|█████████▍| 82432/87214 [00:09<00:00, 6399.63 examples/s]Tokenising:  96%|█████████▌| 83456/87214 [00:09<00:00, 6866.92 examples/s]Tokenising:  97%|█████████▋| 84480/87214 [00:10<00:00, 7154.80 examples/s]Tokenising:  98%|█████████▊| 85504/87214 [00:10<00:00, 7486.04 examples/s]Tokenising:  99%|█████████▉| 86528/87214 [00:10<00:00, 7692.16 examples/s]Tokenising: 100%|██████████| 87214/87214 [00:10<00:00, 8424.31 examples/s]
+Tokenising:   0%|          | 0/10902 [00:00<?, ? examples/s]Tokenising:   9%|▉         | 1024/10902 [00:00<00:01, 8339.61 examples/s]Tokenising:  19%|█▉        | 2048/10902 [00:00<00:01, 8340.99 examples/s]Tokenising:  28%|██▊       | 3072/10902 [00:00<00:00, 8399.30 examples/s]Tokenising:  38%|███▊      | 4096/10902 [00:00<00:00, 8433.27 examples/s]Tokenising:  47%|████▋     | 5120/10902 [00:00<00:00, 8399.00 examples/s]Tokenising:  56%|█████▋    | 6144/10902 [00:00<00:00, 8324.43 examples/s]Tokenising:  66%|██████▌   | 7168/10902 [00:00<00:00, 8309.52 examples/s]Tokenising:  75%|███████▌  | 8192/10902 [00:00<00:00, 8421.81 examples/s]Tokenising:  85%|████████▍ | 9216/10902 [00:01<00:00, 8519.17 examples/s]Tokenising:  94%|█████████▍| 10240/10902 [00:01<00:00, 8588.11 examples/s]Tokenising: 100%|██████████| 10902/10902 [00:01<00:00, 8362.86 examples/s]
+Tokenising:   0%|          | 0/10902 [00:00<?, ? examples/s]Tokenising:   9%|▉         | 1024/10902 [00:00<00:01, 7591.94 examples/s]Tokenising:  19%|█▉        | 2048/10902 [00:00<00:01, 7573.27 examples/s]Tokenising:  28%|██▊       | 3072/10902 [00:00<00:01, 7491.22 examples/s]Tokenising:  38%|███▊      | 4096/10902 [00:00<00:00, 7402.57 examples/s]Tokenising:  47%|████▋     | 5120/10902 [00:00<00:01, 5152.12 examples/s]Tokenising:  56%|█████▋    | 6144/10902 [00:00<00:00, 5741.46 examples/s]Tokenising:  66%|██████▌   | 7168/10902 [00:01<00:00, 6374.68 examples/s]Tokenising:  75%|███████▌  | 8192/10902 [00:01<00:00, 6806.25 examples/s]Tokenising:  85%|████████▍ | 9216/10902 [00:01<00:00, 7141.14 examples/s]Tokenising:  94%|█████████▍| 10240/10902 [00:01<00:00, 7431.00 examples/s]Tokenising: 100%|██████████| 10902/10902 [00:01<00:00, 6822.35 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/87214 [00:00<?, ? examples/s]Saving the dataset (0/1 shards):  47%|████▋     | 41000/87214 [00:00<00:00, 387909.45 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 87214/87214 [00:01<00:00, 387909.45 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 87214/87214 [00:01<00:00, 69551.42 examples/s] 
+Saving the dataset (0/1 shards):   0%|          | 0/10902 [00:00<?, ? examples/s]Saving the dataset (0/1 shards):  64%|██████▍   | 7000/10902 [00:00<00:00, 60368.56 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10902/10902 [00:00<00:00, 60368.56 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10902/10902 [00:00<00:00, 55605.04 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/10902 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10902/10902 [00:00<00:00, 62509.90 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 10902/10902 [00:00<00:00, 62408.20 examples/s]
+
+✅  Saved tokenised dataset → processed_data/
+    Splits: ['train', 'val', 'test']
+    Columns: ['text', 'label', 'input_ids', 'attention_mask']
+    Example tokenised length: 128
+
+🎉 Data preprocessing complete. Ready to train.
+
+
+Preprocessing complete at Sun May 24 12:16:09 PM IST 2026

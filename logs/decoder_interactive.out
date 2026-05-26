@@ -1,0 +1,59 @@
+================================================
+  SLURM Job: Decoder LoRA Training
+  Node:      gnode060
+  Date:      Mon May 25 12:16:17 AM IST 2026
+  Job ID:    2627835
+  GPU:       
+================================================
+
+GPU Info:
+Mon May 25 00:16:20 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.211.01             Driver Version: 570.211.01     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 2080 Ti     Off |   00000000:02:00.0 Off |                  N/A |
+| 32%   39C    P0             62W /  250W |       0MiB /  11264MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA GeForce RTX 2080 Ti     Off |   00000000:03:00.0 Off |                  N/A |
+| 31%   37C    P0             60W /  250W |       0MiB /  11264MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA GeForce RTX 2080 Ti     Off |   00000000:82:00.0 Off |                  N/A |
+| 31%   37C    P0             51W /  250W |       0MiB /  11264MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA GeForce RTX 2080 Ti     Off |   00000000:83:00.0 Off |                  N/A |
+| 32%   37C    P0             47W /  250W |       0MiB /  11264MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+Starting decoder LoRA training at Mon May 25 12:16:21 AM IST 2026
+
+2026-05-25 00:16:39 [INFO] PyTorch version: 2.5.1+cu121
+2026-05-25 00:16:45 [INFO] CUDA available:  True
+2026-05-25 00:16:45 [INFO] GPU count:       4
+============================================================
+  MOOC Dropout — Decoder LoRA Fine-Tuning
+============================================================
+Traceback (most recent call last):
+  File "/home2/swayam.goyal/irel_finetuning_hackathon/train_decoder.py", line 502, in <module>
+    train(args)
+  File "/home2/swayam.goyal/irel_finetuning_hackathon/train_decoder.py", line 238, in train
+    gpu_mem = torch.cuda.get_device_properties(i).total_mem / (1024**3)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'torch._C._CudaDeviceProperties' object has no attribute 'total_mem'. Did you mean: 'total_memory'?
+
+Decoder training complete at Mon May 25 12:16:47 AM IST 2026
